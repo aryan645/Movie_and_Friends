@@ -1,16 +1,14 @@
 import express, { Request, Response } from "express";
 import { prisma } from "./lib/prisma";
 import { userInfo } from "node:os";
-type User={
-  id: Number,
-  email: string, 
-  name: string
-}
+import authRouter from "./routes/auth"
+
+
 const app = express();
 const PORT = 3000;
 
 app.use(express.json()); // parsing incoming json
-
+app.use("/auth", authRouter) //pluggin our router in,. 
 app.get("/health", (req: Request, res: Response) => {
   res.json({ status: "Ok" });
 });
@@ -31,6 +29,8 @@ app.get("/users", async(req: Request, res:Response)=>{
   
  } 
 })
+
+
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server running on http://0.0.0.0:${PORT}`);
