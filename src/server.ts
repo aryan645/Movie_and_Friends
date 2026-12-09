@@ -9,6 +9,7 @@ const PORT = 3000;
 
 app.use(express.json()); // parsing incoming json
 app.use("/auth", authRouter) //pluggin our router in,. 
+
 app.get("/health", (req: Request, res: Response) => {
   res.json({ status: "Ok" });
 });
