@@ -12,9 +12,14 @@ const jwtSecret= process.env.JWT_SECRET
 router.post("/register", async (req: Request, res: Response) => {
     try {
         const { email, name, password } = req.body ?? {};
-        const cleanEmail= email.trim().toLowerCase();
 
-    if (!cleanEmail || !name || !password) {
+        if (typeof email !== "string" || !name || !password) {
+            return res.status(400).json({ error: " Name, email, password are required." })
+        }
+
+        const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanEmail) {
         return res.status(400).json({ error: " Name, email, password are required." })
     }
     if (password.length < 6) {
@@ -57,10 +62,13 @@ router.post("/register", async (req: Request, res: Response) => {
 router.post("/login", async (req: Request, res: Response) => {
     try {
         const { email, password } = req.body ?? {};
-        if (!email || !password) {
+        if (typeof email !== "string" || typeof password !== "string") {
             return res.status(400).json({ error: " Email, Password are required." })
         }
         const cleanEmail = email.trim().toLowerCase();
+        if (!cleanEmail || !password) {
+            return res.status(400).json({ error: " Email, Password are required." })
+        }
         
         const existingUser = await prisma.user.findUnique({
             where: { email: cleanEmail },

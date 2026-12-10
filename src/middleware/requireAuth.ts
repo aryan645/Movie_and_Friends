@@ -8,7 +8,6 @@ export function requireAuth(req: Request, res: Response, next: NextFunction){
         return res.status(401).json({error:"Not logged in"})
     }
     const token = header.split(" ")[1];
-
     const jwtSecret= process.env.JWT_SECRET
     if(!jwtSecret){
         console.log(TAG,"jwt Secret is missing");
