@@ -14,9 +14,55 @@ datasource db {
 }
 
 model User {
-  id Int @id @default(autoincrement())
-  email String @unique
-  name String
-  passwordHash String
-  createdAt DateTime @default(now())
+  id               Int             @id @default(autoincrement())
+  email            String          @unique
+  name             String
+  passwordHash     String
+  createdAt        DateTime        @default(now())
+  memeberships     GroupMember[]
+  sentRequests     FreindRequest[] @relation("sentRequests")
+  receivedRequests FreindRequest[] @relation("receivedRequests")
+}
+
+//creating a group role
+enum GroupRole {
+  ADMIN
+  MEMBER
+}
+
+model Group {
+  id        Int           @id @default(autoincrement())
+  name      String
+  createdAt DateTime      @default(now())
+  memebers  GroupMember[]
+}
+
+model GroupMember {
+  id       Int       @id @default(autoincrement())
+  role     GroupRole @default(MEMBER)
+  joinedAt DateTime  @default(now())
+  groupID  Int
+  group    Group     @relation(fields: [groupID], references: [id], onDelete: Cascade)
+  userID   Int
+  user     User      @relation(fields: [userID], references: [id], onDelete: Cascade)
+
+  @@unique([groupID, userID])
+}
+
+enum FriendStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model FreindRequest {
+  id         Int          @id @default(autoincrement())
+  status     FriendStatus @default(PENDING)
+  createdAt  DateTime     @default(now())
+  senderId   Int
+  sender     User         @relation("sentRequests", fields: [senderId], references: [id], onDelete: Cascade)
+  receiverId Int
+  receiver   User         @relation("receivedRequests", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, receiverId])
 }
