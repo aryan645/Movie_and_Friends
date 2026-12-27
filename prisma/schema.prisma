@@ -19,7 +19,7 @@ model User {
   name             String
   passwordHash     String
   createdAt        DateTime        @default(now())
-  memeberships     GroupMember[]
+  memberships     GroupMember[]
   sentRequests     FreindRequest[] @relation("sentRequests")
   receivedRequests FreindRequest[] @relation("receivedRequests")
 }
@@ -34,19 +34,19 @@ model Group {
   id        Int           @id @default(autoincrement())
   name      String
   createdAt DateTime      @default(now())
-  memebers  GroupMember[]
+  members  GroupMember[]
 }
 
 model GroupMember {
   id       Int       @id @default(autoincrement())
   role     GroupRole @default(MEMBER)
   joinedAt DateTime  @default(now())
-  groupID  Int
-  group    Group     @relation(fields: [groupID], references: [id], onDelete: Cascade)
-  userID   Int
-  user     User      @relation(fields: [userID], references: [id], onDelete: Cascade)
+  groupId  Int
+  group    Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  userId  Int
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([groupID, userID])
+  @@unique([groupId, userId])
 }
 
 enum FriendStatus {

@@ -3,13 +3,14 @@ import { prisma } from "./lib/prisma";
 import { userInfo } from "node:os";
 import authRouter from "./routes/auth"
 import moiveRouter from "./routes/movie"
-
+import groupRouter from "./routes/groups"
 const app = express();
 const PORT = 3000;
 
 app.use(express.json()); // parsing incoming json
 app.use("/auth", authRouter) //pluggin our router in,. 
 app.use("/movie",moiveRouter )
+app.use( "/groups", groupRouter)
 
 app.get("/health", (req: Request, res: Response) => {
   res.json({ status: "Ok" });
