@@ -55,7 +55,7 @@ enum FriendStatus {
   DECLINED
 }
 
-model FreindRequest {
+model FriendRequest {
   id         Int          @id @default(autoincrement())
   status     FriendStatus @default(PENDING)
   createdAt  DateTime     @default(now())
